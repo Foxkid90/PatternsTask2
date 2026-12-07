@@ -14,17 +14,17 @@ public class DataGenerator {
 
     private static final List<String> STATUSES = List.of("active", "blocked");
 
-    public static String generatorLogin(Faker faker) {
-        String login = faker.regexify("[a-zA-Z0-9]{6-10}");
+    public static String generateLogin(Faker faker) {
+        String login = faker.regexify("[a-zA-Z0-9]{6,10}");
         return login;
     }
 
-    public static  String generatorPassword(Faker faker) {
+    public static  String generatePassword(Faker faker) {
         String password = faker.internet().password();
         return password;
     }
 
-    public static String generatorStatus() {
+    public static String generateStatus() {
         String status = STATUSES.get(new Random().nextInt(STATUSES.size()));
         return status;
     }
@@ -37,9 +37,9 @@ public class DataGenerator {
 
         public static UserInfo generateUser() {
              return new UserInfo(
-                    generatorLogin(faker),
-                    generatorPassword(faker),
-                    generatorStatus());
+                    generateLogin(faker),
+                    generatePassword(faker),
+                    generateStatus());
         }
     }
 
