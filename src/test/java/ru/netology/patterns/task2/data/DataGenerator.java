@@ -51,8 +51,6 @@ public class DataGenerator {
         UserStatus status;
     }
 
-    public static UserInfo user;
-
     private static final RequestSpecification requestSpec = new RequestSpecBuilder()
             .setBaseUri("http://localhost")
             .setPort(9999)
@@ -61,8 +59,8 @@ public class DataGenerator {
             .log(LogDetail.ALL)
             .build();
 
-    public static void createUser(UserStatus status) {
-        user = RegistrationDto.generateUser(status);
+    public static UserInfo createUser(UserStatus status) {
+        UserInfo user = RegistrationDto.generateUser(status);
         given()
                 .spec(requestSpec)
                 .body(user)
@@ -70,5 +68,6 @@ public class DataGenerator {
                 .post("api/system/users")
                 .then()
                 .statusCode(200);
+        return user;
     }
 }
