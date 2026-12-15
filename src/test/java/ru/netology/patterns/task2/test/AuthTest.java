@@ -27,21 +27,26 @@ public class AuthTest {
         form.$("[data-test-id=action-login]").click();
 
 
-        $("[id=root] .App_appContainer__3jRx1")
-                .shouldBe(visible, Duration.ofSeconds(10));
+        $("h2").shouldBe(visible, Duration.ofSeconds(10));
         $("h2").shouldHave(text(" Личный кабинет"));
     }
 
     // 2 - Пустые поля
     @Test
     void emptyRequestCase() {
-        user = DataGenerator.createUser(DataGenerator.UserStatus.active);
+        DataGenerator.createUser(DataGenerator.UserStatus.active);
         open("http://localhost:9999");
         SelenideElement form = $("form");
 
         form.$("[data-test-id=action-login]").click();
+
+        form.$("[data-test-id=login] .input__sub")
+                .shouldBe(visible, Duration.ofSeconds(10));
         form.$("[data-test-id=login] .input__sub")
                 .shouldBe(text("Поле обязательно для заполнения"));
+
+        form.$("[data-test-id=password] .input__sub")
+                .shouldBe(visible, Duration.ofSeconds(10));
         form.$("[data-test-id=password] .input__sub")
                 .shouldBe(text("Поле обязательно для заполнения"));
     }
@@ -86,7 +91,7 @@ public class AuthTest {
     // поэтому ожидаемый результат будет аналогичен результатам для сценариев 3 и 4.
     @Test
     void unregisteredUserCase() {
-        user = DataGenerator.createUser(DataGenerator.UserStatus.active);
+        DataGenerator.createUser(DataGenerator.UserStatus.active);
         open("http://localhost:9999");
         SelenideElement form = $("form");
 
